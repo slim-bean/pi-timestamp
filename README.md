@@ -91,6 +91,10 @@ tests/timestamp-logger.test.mjs   # lifecycle and live-timer regression tests
 
 ## Development
 
+The development host pins a vulnerable minimatch. The temporary npm override
+selects 11.0.9 (glob compilation, escaping and cache fixes); remove it once the
+host selects a fixed version. This does not change an installed Pi host.
+
 With Node.js 22.19+ (native TypeScript support):
 
 ```bash
