@@ -1,6 +1,6 @@
 {
   "name": "pi-timestamp",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "description": "Pi extension with a live turn timer and one inline timestamp per settled exchange.",
   "type": "module",
   "scripts": {
@@ -35,7 +35,7 @@
     "typescript": "^7.0.2"
   },
   "overrides": {
-    "minimatch": "11.0.9",
+    "minimatch": "11.0.10",
     "cross-spawn": "7.1.2"
   }
 }
