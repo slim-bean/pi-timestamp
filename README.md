@@ -92,7 +92,7 @@ tests/timestamp-logger.test.mjs   # lifecycle and live-timer regression tests
 ## Development
 
 The development host pins a vulnerable minimatch. The temporary npm override
-selects 11.0.10 (glob compilation, escaping and cache fixes); remove it once the
+selects 11.0.12 (glob compilation, escaping and cache fixes); remove it once the
 host selects a fixed version. This does not change an installed Pi host.
 
 With Node.js 22.19+ (native TypeScript support):
@@ -123,4 +123,4 @@ pi -e /Users/ewelch/projects/pi-extensions/pi-timestamp
 
 The development lock also overrides `cross-spawn` to 7.1.2 to fix [Windows batch argument injection](https://github.com/advisories/GHSA-ghv9-86vm-4v8m). Version 8 removes the default callable/`.sync` API required by the pinned host, so this selects the newest compatible 7.x fix; remove the override when the host pins a fixed version. It does not update an installed Pi host. Windows runtime behavior is not validated by Linux tests.
 
-Minimatch 11.0.10 fixes [shared-cache isolation](https://github.com/advisories/GHSA-3924-r96c-gp9w). Regression tests exercise cache mutation isolation. This source update does not change an independently installed Pi host.
+Minimatch 11.0.12 retains the [shared-cache isolation](https://github.com/advisories/GHSA-3924-r96c-gp9w) fix and corrects normalized inherited-option cache keys. The development lock also overrides `semver` to 7.8.6 for [range-parser denial of service](https://github.com/advisories/GHSA-rfgr-cjwv-66j6); remove the override once the host selects a fixed version. Tests cover cache isolation, avoidance of the backtracking comparator expression, Unicode comparator boundaries and long prefixes. This does not update an independently installed Pi host.
