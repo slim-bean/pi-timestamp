@@ -302,6 +302,33 @@ test("real host renderer keeps cached collapsed and expanded frames independent 
   assert.equal(h.messages.length, 1);
 });
 
+test("styled timestamp renderer preserves narrow-width frames and settlement details", async (t) => {
+  const h = setup(t);
+  await h.emit("agent_start");
+  h.advance(850);
+  await h.emit("agent_settled");
+  const theme = {
+    fg: (_tone, text) => `\u001b[36m${text}\u001b[39m`,
+    bg: (_tone, text) => `\u001b[44m${text}\u001b[49m`,
+  };
+  const renderer = h.renderers.get("timestamp");
+  const message = h.messages[0];
+  const original = structuredClone(message);
+  const component = renderer(message, { expanded: true }, theme);
+  const wide = component.render(100);
+  const snapshot = [...wide];
+  for (const width of [2, 3, 5, 12, 40, 100]) {
+    component.invalidate();
+    const lines = component.render(width);
+    assert.ok(lines.length > 0);
+    assert.ok(lines.every((line) => visibleWidth(line) <= width), `width ${width}`);
+  }
+  assert.deepEqual(wide, snapshot, "resizing must not mutate a previously returned frame");
+  assert.deepEqual(component.render(100), snapshot);
+  assert.deepEqual(message, original, "rendering must not alter persisted timing data");
+  assert.equal(h.intervals.size, 0);
+});
+
 test("timing messages remain excluded from model context", async (t) => {
   const h = setup(t);
   const user = { role: "user", content: "hello" };

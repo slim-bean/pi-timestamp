@@ -72,7 +72,7 @@ PI_TIMESTAMP_TZ=UTC pi
 Uses Pi's `agent_settled` event, not `agent_end`: the latter can fire multiple
 times during one exchange as Pi retries errors. The final block is sent with
 `{ triggerTurn: false }`, so it cannot start another LLM turn. Requires Pi with
-`agent_settled` support; development dependencies and type checks target Pi 1.6.0.
+`agent_settled` support; development dependencies and type checks target Pi 1.10.0.
 
 Print (`-p`), JSON, and RPC modes still record the final timestamp, without
 customizing the Working indicator. Refresh timers and timing state are cleared
@@ -92,7 +92,7 @@ tests/timestamp-logger.test.mjs   # lifecycle and live-timer regression tests
 ## Development
 
 The development host pins a vulnerable minimatch. The temporary npm override
-selects 11.0.12 (glob compilation, escaping and cache fixes); remove it once the
+selects 11.0.13 (glob compilation, escaping, cache and brace-alternative fixes); remove it once the
 host selects a fixed version. This does not change an installed Pi host.
 
 With Node.js 22.19+ (native TypeScript support):
@@ -123,4 +123,6 @@ pi -e /Users/ewelch/projects/pi-extensions/pi-timestamp
 
 The development lock also overrides `cross-spawn` to 7.1.2 to fix [Windows batch argument injection](https://github.com/advisories/GHSA-ghv9-86vm-4v8m). Version 8 removes the default callable/`.sync` API required by the pinned host, so this selects the newest compatible 7.x fix; remove the override when the host pins a fixed version. It does not update an installed Pi host. Windows runtime behavior is not validated by Linux tests.
 
-Minimatch 11.0.12 retains the [shared-cache isolation](https://github.com/advisories/GHSA-3924-r96c-gp9w) fix and corrects normalized inherited-option cache keys. The development lock also overrides `semver` to 7.8.6 for [range-parser denial of service](https://github.com/advisories/GHSA-rfgr-cjwv-66j6); remove the override once the host selects a fixed version. Tests cover cache isolation, avoidance of the backtracking comparator expression, Unicode comparator boundaries and long prefixes. This does not update an independently installed Pi host.
+Minimatch 11.0.13 retains the [shared-cache isolation](https://github.com/advisories/GHSA-3924-r96c-gp9w) fix and corrects normalized inherited-option cache keys. The development lock also overrides `semver` to 7.8.6 for [range-parser denial of service](https://github.com/advisories/GHSA-rfgr-cjwv-66j6); remove the override once the host selects a fixed version. Tests cover cache isolation, avoidance of the backtracking comparator expression, Unicode comparator boundaries and long prefixes. The brace-alternative regression also checks that unmatched brackets in separate alternatives cannot form a synthetic character class.
+
+These overrides and tests cover the separately resolved development dependencies, not private copies embedded in Pi's bundled CLI. A clean npm audit does not establish those embedded copies are fixed. This does not update an independently installed Pi host.
