@@ -1,3 +1,5 @@
+// These tests resolve external npm overrides via createRequire; they do NOT load or
+// establish safety of private minimatch/semver copies in Pi's prebundled CLI.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import test from 'node:test';
@@ -5,7 +7,7 @@ import test from 'node:test';
 const host = createRequire(import.meta.resolve('@earendil-works/pi-coding-agent'));
 const { minimatch } = host('minimatch');
 
-test('normalized inherited options stay isolated when the JSON cache key is used', () => {
+test('separately resolved minimatch: normalized inherited options stay isolated when the JSON cache key is used', () => {
   const pattern = 'normalized-inherited-cache-é.txt';
   const file = pattern.toUpperCase().normalize('NFD');
   const prototype = { nocase: true };
@@ -17,7 +19,7 @@ test('normalized inherited options stay isolated when the JSON cache key is used
   assert.equal(minimatch(file, pattern, { normalize: 'NFC', nocase: true }), true);
 });
 
-test('host semver range parsing never executes the backtracking comparator regex', () => {
+test('separately resolved semver range parsing never executes the backtracking comparator regex', () => {
   const semver = host('semver');
   const { re, safeRe, t } = host('semver/internal/re');
   const expressions = [re[t.COMPARATORTRIM], safeRe[t.COMPARATORTRIM]];
@@ -44,7 +46,7 @@ test('host semver range parsing never executes the backtracking comparator regex
   }
 });
 
-test('host semver preserves Unicode comparator boundaries and rejects long invalid prefixes', () => {
+test('separately resolved semver preserves Unicode comparator boundaries and rejects long invalid prefixes', () => {
   const semver = host('semver');
   for (const whitespace of ['\t', '\n', '\u00a0', '\ufeff', '\u2028']) {
     const range = `>=${whitespace}1.2.3-beta.1 <${whitespace}2.0.0`;

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.10 — 2026-12-30
+
+- Clarify that security regressions exercise separately resolved npm overrides, not Pi's private bundled copies.
+- Record independent review's residual bundled semver comparator code and conservative containing-artifact age evidence; no additional dependency changes.
+
 ## 0.4.9 — 2026-12-30
 
 - Refresh the coordinated Pi development host to 1.11.0 and TypeScript to 7.1.2, including age-eligible lockfile dependencies.

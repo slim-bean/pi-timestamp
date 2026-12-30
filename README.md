@@ -133,3 +133,9 @@ The 11.0.25 fix becomes eligible under the 120-hour dependency cooldown at
 2026-12-30 21:29:13.651 UTC; this update retains 11.0.13 rather than bypassing
 that policy. Pi's prebundled CLI has a separate matcher copy that an npm override
 does not rewrite. Do not treat these development updates as an installed-host fix.
+
+Independent review of Pi 1.11.0's bundled `chunk-MQWENWES.js` also found
+7.8.5-style semver `COMPARATORTRIM` execution. The separately resolved 7.8.6
+override and its regression tests do **not** fix or validate this embedded copy.
+The verified immutable Pi tarball provides a conservative publication-age bound
+for all its exact bundled bytes, not proof that embedded dependencies are secure.
