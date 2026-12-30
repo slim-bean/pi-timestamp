@@ -1,6 +1,6 @@
 {
   "name": "pi-timestamp",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "description": "Pi extension with a live turn timer and one inline timestamp per settled exchange.",
   "type": "module",
   "scripts": {
@@ -29,10 +29,10 @@
     }
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "^1.10.0",
-    "@earendil-works/pi-tui": "^1.10.0",
+    "@earendil-works/pi-coding-agent": "^1.11.0",
+    "@earendil-works/pi-tui": "^1.11.0",
     "@types/node": "^26.6.12",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "overrides": {
     "minimatch": "11.0.13",

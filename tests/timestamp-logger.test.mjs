@@ -339,3 +339,32 @@ test("timing messages remain excluded from model context", async (t) => {
   assert.deepEqual(result.messages, [user, other]);
   assert.ok(h.renderers.has("timestamp"));
 });
+
+
+test("real timestamp Box caches steady frames and repaints a mutable theme after invalidation", async (t) => {
+  const h = setup(t);
+  await h.emit("agent_start");
+  h.advance(2000);
+  await h.emit("agent_settled");
+  let color = 44;
+  let paints = 0;
+  const theme = {
+    fg: (_tone, text) => text,
+    bg: (_tone, text) => { paints++; return `\u001b[${color}m${text}\u001b[49m`; },
+  };
+  const component = h.renderers.get("timestamp")(h.messages[0], { expanded: true }, theme);
+  const original = component.render(100);
+  const saved = [...original];
+  const firstPaints = paints;
+  assert.ok(firstPaints > 0);
+  for (let i = 0; i < 20; i++) assert.deepEqual(component.render(100), saved);
+  assert.equal(paints, firstPaints, "steady transcript frames must not call the background painter");
+  color = 45;
+  component.invalidate();
+  const repainted = component.render(100);
+  assert.match(repainted.join("\n"), /\u001b\[45m/);
+  assert.doesNotMatch(repainted.join("\n"), /\u001b\[44m/);
+  assert.deepEqual(original, saved, "theme changes must not mutate previously returned frames");
+  assert.match(repainted.join("\n"), /turn:    2000ms/);
+  assert.equal(h.messages.length, 1);
+});

@@ -72,7 +72,7 @@ PI_TIMESTAMP_TZ=UTC pi
 Uses Pi's `agent_settled` event, not `agent_end`: the latter can fire multiple
 times during one exchange as Pi retries errors. The final block is sent with
 `{ triggerTurn: false }`, so it cannot start another LLM turn. Requires Pi with
-`agent_settled` support; development dependencies and type checks target Pi 1.10.0.
+`agent_settled` support; development dependencies and type checks target Pi 1.11.0.
 
 Print (`-p`), JSON, and RPC modes still record the final timestamp, without
 customizing the Working indicator. Refresh timers and timing state are cleared
@@ -126,3 +126,10 @@ The development lock also overrides `cross-spawn` to 7.1.2 to fix [Windows batch
 Minimatch 11.0.13 retains the [shared-cache isolation](https://github.com/advisories/GHSA-3924-r96c-gp9w) fix and corrects normalized inherited-option cache keys. The development lock also overrides `semver` to 7.8.6 for [range-parser denial of service](https://github.com/advisories/GHSA-rfgr-cjwv-66j6); remove the override once the host selects a fixed version. Tests cover cache isolation, avoidance of the backtracking comparator expression, Unicode comparator boundaries and long prefixes. The brace-alternative regression also checks that unmatched brackets in separate alternatives cannot form a synthetic character class.
 
 These overrides and tests cover the separately resolved development dependencies, not private copies embedded in Pi's bundled CLI. A clean npm audit does not establish those embedded copies are fixed. This does not update an independently installed Pi host.
+
+
+The development graph still has the moderate [minimatch compile-time CPU denial of service](https://github.com/advisories/GHSA-p9q2-3w37-w9wr).
+The 11.0.25 fix becomes eligible under the 120-hour dependency cooldown at
+2026-12-30 21:29:13.651 UTC; this update retains 11.0.13 rather than bypassing
+that policy. Pi's prebundled CLI has a separate matcher copy that an npm override
+does not rewrite. Do not treat these development updates as an installed-host fix.
